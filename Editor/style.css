@@ -1,0 +1,194 @@
+/* =========================================
+   1. CONFIGURAÇÕES GERAIS
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #21252b;
+    color: #abb2bf;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* =========================================
+   2. CABEÇALHO DINÂMICO
+   ========================================= */
+header {
+    background-color: #282c34;
+    padding: 10px 25px;
+    border-bottom: 4px solid #21252b;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    height: 35px;
+    object-fit: contain;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.header-actions button {
+    width: auto;
+    padding: 8px 15px;
+    font-weight: bold;
+}
+
+.btn-red { background-color: #c01515 !important; color: white; }
+.btn-green { background-color: #73d42d !important; color: white; }
+
+/* =========================================
+   3. LAYOUT PRINCIPAL
+   ========================================= */
+.container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.panel {
+    width: 320px;
+    background-color: #282c34;
+    padding: 20px;
+    border-right: 2px solid #181a1f;
+    overflow-y: auto;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #3a3f4b 0%, #181a1f 100%);
+}
+
+canvas {
+    image-rendering: pixelated;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    border-radius: 4px;
+}
+
+/* =========================================
+   4. SEÇÕES E TEXTOS
+   ========================================= */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #3e4451;
+    padding-bottom: 5px;
+}
+
+h3 {
+    font-size: 0.8rem;
+    color: #9579c3;
+    text-transform: uppercase;
+}
+
+label {
+    font-size: 0.75rem;
+    color: #5c6370;
+    display: block;
+    margin-bottom: 4px;
+}
+
+/* =========================================
+   5. FORMULÁRIOS E CHECKBOXES
+   ========================================= */
+input[type="file"], select {
+    width: 100%;
+    padding: 8px;
+    background-color: #1e2227;
+    color: #fff;
+    border: 1px solid #181a1f;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #61afef;
+    margin-bottom: 12px;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.checkbox-grid label {
+    margin-bottom: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* =========================================
+   6. BOTÕES
+   ========================================= */
+button {
+    background-color: #3b4048;
+    color: #fff;
+    border: none;
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: #4b5263;
+}
+
+.grid-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.btn-reset-small {
+    width: auto;
+    padding: 2px 8px;
+    font-size: 0.65rem;
+    background-color: #868686;
+}
+
+.btn-reset-small:hover {
+    background-color: #494949;
+}
+
+/* =========================================
+   7. RODAPÉ 
+   ========================================= */
+.site-footer {
+    background-color: #181a1f;
+    color: #5c6370;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.7rem;
+    border-top: 1px solid #282c34;
+    line-height: 1.4;
+}
+
+.site-footer strong {
+    color: #61afef;
+}

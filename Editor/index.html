@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>MC Verse</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://unpkg.com/skinview3d/bundles/skinview3d.bundle.js"></script>
+</head>
+<body>
+
+<header>
+  <img src="mcverse_icon.png" alt="MC Verse Logo" class="logo">
+  <nav class="header-actions">
+    <button onclick="window.location.href='../index.html'">Voltar para a página inicial</button>
+    <button onclick="refazerRender()" class="btn-red">Refazer tudo</button>
+    <button id="downloadBtn" class="btn-green">Baixar PNG</button>
+  </nav>
+</header>
+
+<div class="container">
+  <aside class="panel">
+    <div class="section-header">
+        <h3>Skin</h3>
+        <button class="btn-reset-small" onclick="resetSkin()">Desfazer</button>
+    </div>
+    <input type="file" id="skinInput" accept="image/png">
+    <button id="download2DBtn" style="background-color: #5c6370;">Baixar Textura da Skin (2d)</button>
+
+    <div class="section-header">
+        <h3>Pose</h3>
+        <button class="btn-reset-small" onclick="resetPose()">Desfazer</button>
+    </div>
+    <div class="grid-buttons">
+        <button onclick="setPose('run')">Run</button>
+        <button onclick="setPose('tpose')">T-Pose</button>
+        <button onclick="setPose('idle')">Idle</button>
+        <button onclick="setPose('action')">Action</button>
+        <button onclick="setPose('sit')">Sit</button>
+        <button onclick="setPose('jump')">Jump</button>
+    </div>
+
+    <div class="section-header">
+        <h3>Câmera</h3>
+        <button class="btn-reset-small" onclick="resetCamera()">Desfazer</button>
+    </div>
+    <div class="grid-buttons">
+        <button onclick="rotateCamera(0)">Frente</button>
+        <button onclick="rotateCamera(90)">Direita</button>
+        <button onclick="rotateCamera(180)">Costas</button>
+        <button onclick="rotateCamera(270)">Esquerda</button>
+    </div>
+
+    <div class="section-header">
+        <h3>Parte & Rotação</h3>
+        <button class="btn-reset-small" onclick="resetRotation()">Desfazer</button>
+    </div>
+    <select id="partSelect" style="margin-bottom: 15px;">
+      <option value="head">Head</option>
+      <option value="body">Body</option>
+      <option value="leftArm">Left Arm</option>
+      <option value="rightArm">Right Arm</option>
+      <option value="leftLeg">Left Leg</option>
+      <option value="rightLeg">Right Leg</option>
+    </select>
+    
+    <label>Eixo X (Vertical)</label>
+    <input type="range" id="rotX" min="-3.14" max="3.14" step="0.1" value="0">
+    <label>Eixo Y (Horizontal)</label>
+    <input type="range" id="rotY" min="-3.14" max="3.14" step="0.1" value="0">
+    <label>Eixo Z</label>
+    <input type="range" id="rotZ" min="-3.14" max="3.14" step="0.1" value="0">
+
+    <div class="section-header">
+        <h3>Visibilidade</h3>
+        <button class="btn-reset-small" onclick="resetVisibility()">Desfazer</button>
+    </div>
+    <div class="checkbox-grid">
+        <label><input type="checkbox" id="visHead" checked onchange="updateVisibility()"> Head</label>
+        <label><input type="checkbox" id="visBody" checked onchange="updateVisibility()"> Body</label>
+        <label><input type="checkbox" id="visLeftArm" checked onchange="updateVisibility()"> Left Arm</label>
+        <label><input type="checkbox" id="visRightArm" checked onchange="updateVisibility()"> Right Arm</label>
+        <label><input type="checkbox" id="visLeftLeg" checked onchange="updateVisibility()"> Left Leg</label>
+        <label><input type="checkbox" id="visRightLeg" checked onchange="updateVisibility()"> Right Leg</label>
+    </div>
+
+    <div class="section-header">
+        <h3>Iluminação</h3>
+        <button class="btn-reset-small" onclick="resetLighting()">Desfazer</button>
+    </div>
+    <label>Intensidade da luz</label>
+    <input type="range" id="lightIntensity" min="0" max="3" step="0.1" value="1">
+    
+    <label>Ângulo da Luz (0-360°): <span id="valLightAngle">45</span>°</label>
+    <input type="range" id="lightAngle" min="0" max="360" step="1" value="45">
+
+    <div class="section-header">
+        <h3>Tonalidade</h3>
+        <button class="btn-reset-small" onclick="resetFilters()">Desfazer</button>
+    </div>
+    <label>Brilho</label>
+    <input type="range" id="filterBri" min="0" max="200" value="100">
+    <label>Saturação</label>
+    <input type="range" id="filterSat" min="0" max="200" value="100">
+    <label>Contraste</label>
+    <input type="range" id="filterCon" min="50" max="150" value="100">
+    <label>Temperatura</label>
+    <input type="range" id="filterTemp" min="-50" max="50" value="0">
+    <label>Matiz</label>
+    <input type="range" id="filterHue" min="0" max="360" value="0">
+
+  </aside>
+  <main>
+    <canvas id="viewer"></canvas>
+  </main>
+</div>
+
+<footer class="site-footer">
+    MC Verse and this website was created by <strong>NikizinDevOfc</strong>.<br>
+    This product is not affiliated with the game Minecraft, Mojang AB or Microsoft.
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

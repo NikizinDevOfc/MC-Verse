@@ -1,0 +1,140 @@
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+   ========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth; 
+}
+
+body {
+    background-color: #21252b;
+    color: #abb2bf;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+
+/* =========================================
+   CABEÇALHO 
+   ========================================= */
+header {
+    background-color: #282c34;
+    padding: 15px 30px;
+    border-bottom: 2px solid #181a1f;
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+}
+
+.logo {
+    height: 40px;
+    object-fit: contain;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+nav a:hover {
+    background-color: #3b4048;
+    color: #8061ef; /* Azul de destaque ao passar o mouse */
+}
+
+/* =========================================
+   CONTEÚDO PRINCIPAL (MAIN)
+   ========================================= */
+main {
+    flex: 1;
+    padding: 50px 20px;
+    max-width: 800px;
+    margin: 0 auto; 
+    width: 100%;
+}
+
+h1, h2 {
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.hero h1 {
+    color: #a280e0; 
+    font-size: 2.2rem;
+}
+
+/* =========================================
+   DIVS / CARDS DE CONTEÚDO
+   ========================================= */
+.card {
+    background-color: #1e2227; 
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 20px;
+    border: 1px solid #181a1f;
+    transition: all 0.3s ease; 
+}
+
+.card section {
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2a2f36;
+}
+
+.card section:last-child {
+    border-bottom: none;
+}
+
+.card ul {
+    padding-left: 20px;
+    list-style-position: outside;
+}
+
+.card:hover {
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.4);
+    transform: translateY(-3px); 
+}
+
+.card a {
+    color: #5865F2; /* cor do Discord */
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+/* =========================================
+   RODAPÉ
+   ========================================= */
+.site-footer {
+    background-color: #181a1f;
+    color: #5c6370;
+    text-align: center;
+    padding: 15px;
+    font-size: 0.75rem;
+    border-top: 1px solid #282c34;
+    line-height: 1.5;
+}
+
+.site-footer strong {
+    color: #61afef;
+}
