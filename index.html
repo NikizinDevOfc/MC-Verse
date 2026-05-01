@@ -8,10 +8,10 @@
 </head>
 <body>
 
-    <!-- Canvas de estrelas — fundo fixo que cobre a página inteira -->
-    <canvas id="starfield"></canvas>
+    <canvas id="starfield" aria-hidden="true"></canvas>
 
     <header>
+        <img src="mcverse_icon.png" alt="MC Verse Logo" class="logo">
         <nav>
             <a href="#sobre">Sobre nós</a>
             <a href="Editor/index.html">Editor</a>
@@ -20,97 +20,64 @@
     </header>
 
     <main>
-
-        <!-- Hero compacto: logo + slogan -->
-        <section class="hero-universe">
-            <div class="hero-content">
-                <img src="mcverse_icon.png" alt="MC Verse Logo" class="hero-logo">
-                <p class="hero-slogan">
-                    Conheça o MC Verse,<br>
-                    <span>Onde seu universo ganha forma.</span>
-                </p>
-            </div>
+        <section class="hero">
+            <img src="mcverse_icon.png" alt="MC Verse Logo" class="hero-logo">
+            <p class="hero-slogan">
+                Conheça o MC Verse,<br>
+                <span>Onde seu universo ganha forma.</span>
+            </p>
         </section>
 
-        <!-- Cards -->
         <div class="page-content">
 
             <div id="sobre" class="card">
-                <h2>Sobre Nós:</h2>
-                <p>O MC Verse é uma plataforma de edição de renders de Minecraft, desenvolvida com o objetivo de proporcionar aos usuários ferramentas acessíveis, eficientes e flexíveis para a criação de renders de alta qualidade sem precisar de conhecimento avançado para utilizá-las!</p>
-                <p style="margin-top:10px;">Nosso compromisso é manter um ambiente confiável e em constante aprimoramento, buscando inovação, desempenho e facilidade de uso. Incentivamos o uso da criatividade da nossa comunidade para o crescimento do MC Verse.</p>
+                <h2>Sobre Nós</h2>
+                <p>O MC Verse é uma plataforma de edição de renders de Minecraft, desenvolvida com o objetivo de proporcionar ferramentas acessíveis, eficientes e flexíveis para a criação de renders de alta qualidade — sem precisar de conhecimento avançado.</p>
+                <p>Nosso compromisso é manter um ambiente confiável e em constante aprimoramento, buscando inovação, desempenho e facilidade de uso. Incentivamos a criatividade da nossa comunidade para o crescimento do MC Verse.</p>
             </div>
 
             <div id="termos" class="card">
-                <h2>Termos de Uso:</h2>
+                <h2>Termos de Uso</h2>
 
                 <section>
                     <h3>1. Disposições Gerais</h3>
-                    <p>O MC Verse é um software editor de renders de Minecraft, desenvolvido por NikizinDev_Ofc.</p>
-                    <p>Ao acessar, instalar ou utilizar o MC Verse, o usuário declara que leu, compreendeu e concorda integralmente com os presentes Termos de Uso e com a Política de Privacidade.</p>
+                    <p>O MC Verse é um software editor de renders de Minecraft, desenvolvido por NikizinDev_Ofc. Ao utilizá-lo, o usuário declara que leu, compreendeu e concorda com estes Termos de Uso e com a Política de Privacidade.</p>
                 </section>
 
                 <section>
                     <h3>2. Licenciamento de Software</h3>
-                    <p>O MC Verse é distribuído sob os termos da GNU General Public License v3.0 (GPL v3.0).</p>
-                    <p>Nos termos desta licença, é permitido ao usuário:</p>
+                    <p>O MC Verse é distribuído sob a GNU General Public License v3.0 (GPL v3.0). É permitido ao usuário:</p>
                     <ul>
                         <li>Utilizar o software para qualquer finalidade;</li>
                         <li>Estudar, modificar e adaptar o código-fonte;</li>
-                        <li>Redistribuir cópias do software, com ou sem modificações.</li>
+                        <li>Redistribuir cópias com ou sem modificações.</li>
                     </ul>
-                    <p>Desde que:</p>
-                    <ul>
-                        <li>Seja mantida a mesma licença GPL v3.0 em quaisquer distribuições;</li>
-                        <li>O código-fonte esteja disponível em versões distribuídas;</li>
-                        <li>Os devidos créditos ao autor original (NikizinDevOfc) sejam preservados.</li>
-                    </ul>
+                    <p>Desde que a licença GPL v3.0 seja mantida, o código-fonte esteja disponível e os créditos ao autor original (NikizinDevOfc) sejam preservados.</p>
                 </section>
 
                 <section>
                     <h3>3. Limitação de Responsabilidade</h3>
-                    <p>O software é fornecido "no estado em que se encontra", sem garantias de qualquer natureza, expressas ou implícitas.</p>
-                    <p>O desenvolvedor não se responsabiliza por:</p>
-                    <ul>
-                        <li>Danos diretos ou indiretos decorrentes do uso do software;</li>
-                        <li>Perda de dados ou falhas de funcionamento;</li>
-                        <li>Incompatibilidades com sistemas ou outros softwares.</li>
-                    </ul>
+                    <p>O software é fornecido "no estado em que se encontra", sem garantias. O desenvolvedor não se responsabiliza por danos diretos ou indiretos, perda de dados, falhas de funcionamento ou incompatibilidades.</p>
                 </section>
 
                 <section>
                     <h3>4. Informações Coletadas</h3>
-                    <p>O MC Verse poderá coletar, quando aplicável:</p>
-                    <ul>
-                        <li>Informações de uso do software;</li>
-                        <li>Preferências e configurações do usuário;</li>
-                        <li>Dados técnicos necessários para funcionamento e diagnóstico.</li>
-                    </ul>
+                    <p>O MC Verse poderá coletar informações de uso, preferências do usuário e dados técnicos necessários para funcionamento e diagnóstico.</p>
                 </section>
 
                 <section>
                     <h3>5. Finalidade do Uso de Dados</h3>
-                    <p>As informações coletadas são utilizadas para:</p>
-                    <ul>
-                        <li>Garantir o funcionamento adequado do software;</li>
-                        <li>Melhorar a experiência do usuário;</li>
-                        <li>Corrigir erros e realizar atualizações;</li>
-                        <li>Prestar suporte técnico.</li>
-                    </ul>
+                    <p>As informações são usadas para garantir o funcionamento do software, melhorar a experiência, corrigir erros e prestar suporte técnico.</p>
                 </section>
 
                 <section>
                     <h3>6. Compartilhamento de Informações</h3>
-                    <p>As informações não serão compartilhadas com terceiros, exceto:</p>
-                    <ul>
-                        <li>Quando exigido por obrigação legal;</li>
-                        <li>Para proteção de direitos, segurança e integridade do software ou do desenvolvedor.</li>
-                    </ul>
+                    <p>Dados não serão compartilhados com terceiros, exceto quando exigido por lei ou para proteção dos direitos e segurança do software e do desenvolvedor.</p>
                 </section>
 
                 <section>
                     <h3>7. Segurança das Informações</h3>
-                    <p>São adotadas medidas técnicas e organizacionais razoáveis para proteção dos dados. Contudo, não é possível garantir segurança absoluta contra falhas ou acessos indevidos.</p>
+                    <p>São adotadas medidas técnicas e organizacionais razoáveis para proteção dos dados, sem garantia de segurança absoluta.</p>
                 </section>
 
                 <section>
@@ -124,7 +91,7 @@
 
                 <section>
                     <h3>9. Atualizações dos Termos</h3>
-                    <p>O presente documento poderá ser modificado a qualquer momento, sem aviso prévio. Recomenda-se a revisão periódica desta página.</p>
+                    <p>Este documento pode ser modificado a qualquer momento. Recomenda-se revisão periódica desta página.</p>
                 </section>
 
                 <section>
@@ -138,8 +105,7 @@
 
                 <section>
                     <h3>11. Aceitação dos Termos</h3>
-                    <p>Ao utilizar o MC Verse, o usuário declara estar de acordo com todas as disposições destes Termos de Uso e com a Política de Privacidade.</p>
-                    <p>Caso não concorde, deverá interromper imediatamente o uso do software.</p>
+                    <p>Ao utilizar o MC Verse, o usuário concorda com todas as disposições destes Termos. Caso não concorde, deverá interromper imediatamente o uso do software.</p>
                 </section>
             </div>
 
@@ -148,76 +114,65 @@
 
     <footer class="site-footer">
         MC Verse and this website was created by <strong>NikizinDevOfc</strong>.<br>
-        This product is not affiliated with the game Minecraft, Mojang AB or Microsoft.
+        This product is not affiliated with Minecraft, Mojang AB or Microsoft.
     </footer>
 
     <script>
-        /* ===== STARFIELD — fundo fixo de toda a página ===== */
         const canvas = document.getElementById('starfield');
-        const ctx    = canvas.getContext('2d');
+        const ctx    = canvas.getContext('2d', { alpha: false });
 
-        const STAR_COUNT = 200;
         const COLORS = [
-            '#c084fc','#a855f7','#7c3aed',
-            '#d8b4fe','#e9d5ff','#ffffff',
-            '#9061f9','#b17ef7','#8b5cf6'
+            [192, 132, 252], // #c084fc
+            [168,  85, 247], // #a855f7
+            [124,  58, 237], // #7c3aed
+            [216, 180, 254], // #d8b4fe
+            [255, 255, 255], // #ffffff
+            [177, 126, 247], // #b17ef7
         ];
 
-        let stars = [], W = 0, H = 0;
+        let stars = [];
+        let W = 0, H = 0;
 
-        function mkStar(overrideY) {
-            return {
-                x:     Math.random() * W,
-                y:     overrideY !== undefined ? overrideY : Math.random() * H,
-                r:     Math.random() * 2 + 0.4,
-                color: COLORS[Math.floor(Math.random() * COLORS.length)],
-                speed: Math.random() * 0.18 + 0.04,
-                phase: Math.random() * Math.PI * 2,
-                freq:  Math.random() * 0.016 + 0.004,
-            };
+        function buildStars(w, h) {
+            const count = Math.round((w * h) / 6000); // densidade proporcional à tela
+            stars = new Array(count);
+            for (let i = 0; i < count; i++) {
+                const c = COLORS[i % COLORS.length];
+                stars[i] = {
+                    x:     Math.random() * w,
+                    y:     Math.random() * h,
+                    r:     Math.random() * 1.6 + 0.3,
+                    cr:    c[0], cg: c[1], cb: c[2],
+                    phase: Math.random() * Math.PI * 2,
+                    freq:  Math.random() * 0.0012 + 0.0003, 
+                };
+            }
         }
 
         function resize() {
             W = canvas.width  = window.innerWidth;
-            H = canvas.height = document.documentElement.scrollHeight;
-            stars = Array.from({ length: STAR_COUNT }, () => mkStar());
+            H = canvas.height = window.innerHeight;
+            buildStars(W, H);
         }
 
-        // Atualiza a altura do canvas se a página crescer (ex: conteúdo dinâmico)
-        let lastH = 0;
-        function checkHeight() {
-            const newH = document.documentElement.scrollHeight;
-            if (newH !== lastH) {
-                lastH = newH;
-                H = canvas.height = newH;
-            }
-        }
-
-        let lastTs = 0;
         function animate(ts) {
-            const dt = Math.min(ts - lastTs, 50);
-            lastTs = ts;
+            // Fundo
+            ctx.fillStyle = '#0a0514';
+            ctx.fillRect(0, 0, W, H);
 
-            checkHeight();
-            ctx.clearRect(0, 0, W, H);
-
-            for (const s of stars) {
-                const alpha = 0.45 + 0.55 * Math.sin(s.phase + ts * s.freq);
-                s.y -= s.speed * (dt / 16);
-                if (s.y < -4) s.y = H + 4;
-
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                const alpha = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(s.phase + ts * s.freq));
+                ctx.fillStyle = `rgba(${s.cr},${s.cg},${s.cb},${alpha.toFixed(2)})`;
                 ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fillStyle = s.color;
-                ctx.globalAlpha = alpha;
+                ctx.arc(s.x, s.y, s.r, 0, 6.2832);
                 ctx.fill();
             }
 
-            ctx.globalAlpha = 1;
             requestAnimationFrame(animate);
         }
 
-        window.addEventListener('resize', resize);
+        window.addEventListener('resize', resize, { passive: true });
         resize();
         requestAnimationFrame(animate);
     </script>

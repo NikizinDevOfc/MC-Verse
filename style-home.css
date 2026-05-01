@@ -1,5 +1,5 @@
 /* =========================================
-   RESET & BASE
+   RESET 
    ========================================= */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -13,8 +13,7 @@ html {
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    /* Fundo escuro espacial — o canvas de estrelas fica por cima */
-    background: radial-gradient(ellipse at 50% 30%, #140826 0%, #0a0514 40%, #060210 100%);
+    background: #0a0514;
     color: #abb2bf;
     display: flex;
     flex-direction: column;
@@ -22,47 +21,57 @@ body {
 }
 
 /* =========================================
-   CANVAS — fundo fixo de toda a página
+   CANVAS — fixed, só viewport, z atrás de tudo
    ========================================= */
 #starfield {
     position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;          /* atrás de tudo */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
     pointer-events: none;
 }
 
 /* =========================================
-   CABEÇALHO
+   CABEÇALHO 
    ========================================= */
 header {
     position: relative;
     z-index: 10;
-    background-color: rgba(28, 18, 48, 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    padding: 18px 30px;
-    border-bottom: 1px solid rgba(149, 92, 255, 0.18);
     display: flex;
-    justify-content: left;   
     align-items: center;
+    gap: 24px;
+    padding: 12px 28px;
+    background: rgba(10, 5, 20, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.15);
+}
+
+.logo {
+    height: 36px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    gap: 4px;
 }
 
 nav a {
     color: #d8b4fe;
     text-decoration: none;
-    margin: 0 14px;
-    font-size: 0.9rem;
+    font-size: 0.88rem;
     font-weight: 600;
-    padding: 7px 14px;
+    padding: 6px 12px;
     border-radius: 6px;
-    letter-spacing: 0.02em;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: background 0.18s, color 0.18s;
 }
 
 nav a:hover {
-    background-color: rgba(140, 80, 255, 0.18);
+    background: rgba(168, 85, 247, 0.2);
     color: #c084fc;
 }
 
@@ -76,54 +85,37 @@ main {
 }
 
 /* =========================================
-   Logo + Slogan
+   HERO
    ========================================= */
-.hero-universe {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 72px 20px 56px;   
-}
-
-.hero-content {
+.hero {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 28px;
     text-align: center;
+    padding: 60px 20px 48px;
+    gap: 24px;
 }
 
-/* Logo */
 .hero-logo {
-    width: min(220px, 50vw);
+    width: min(200px, 48vw);
     object-fit: contain;
     filter:
-        drop-shadow(0 0 22px rgba(168, 85, 247, 0.65))
-        drop-shadow(0 0 55px rgba(100, 40, 200, 0.3));
-    animation: logoReveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: 0.15s;
+        drop-shadow(0 0 20px rgba(168, 85, 247, 0.6))
+        drop-shadow(0 0 48px rgba(100, 40, 200, 0.28));
+    animation: logoIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both 0.1s;
 }
 
-@keyframes logoReveal {
-    from {
-        opacity: 0;
-        transform: scale(0.78) translateY(16px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
+@keyframes logoIn {
+    from { opacity: 0; transform: scale(0.8) translateY(14px); }
+    to   { opacity: 1; transform: none; }
 }
 
-/* Slogan */
 .hero-slogan {
-    font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+    font-size: clamp(0.95rem, 2vw, 1.2rem);
     color: #d8b4fe;
-    line-height: 1.65;
-    letter-spacing: 0.01em;
+    line-height: 1.7;
     opacity: 0;
-    animation: fadeUp 0.85s ease forwards;
-    animation-delay: 0.85s;
+    animation: fadeUp 0.7s ease forwards 0.8s;
 }
 
 .hero-slogan span {
@@ -133,66 +125,72 @@ main {
 }
 
 @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
 }
 
 /* =========================================
-   CARDS — área de conteúdo
+   CARDS
    ========================================= */
 .page-content {
     max-width: 800px;
     margin: 0 auto;
-    padding: 0 20px 50px;  /* sem padding-top: hero já tem padding-bottom */
+    padding: 0 20px 50px;
     width: 100%;
 }
 
-h2 {
-    color: #fff;
-    margin-bottom: 12px;
-}
-
-h3 {
-    color: #c084fc;
-    margin-bottom: 8px;
-    font-size: 1rem;
-}
-
-p, li {
-    font-size: 15px;
-    line-height: 1.65;
-}
-
-ul {
-    padding-left: 20px;
-    list-style-position: outside;
-    margin-top: 6px;
-}
-
-li {
-    margin-bottom: 4px;
-}
-
 .card {
-    background-color: rgba(20, 10, 38, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border-radius: 12px;
-    padding: 26px 28px;
-    margin-bottom: 20px;
-    border: 1px solid rgba(140, 80, 255, 0.15);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: rgba(15, 8, 30, 0.82);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 10px;
+    border: 1px solid rgba(168, 85, 247, 0.12);
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 32px rgba(100, 40, 200, 0.25);
+    box-shadow: 0 8px 28px rgba(100, 40, 200, 0.22);
+}
+
+h2 {
+    color: #fff;
+    font-size: 1.15rem;
+    margin-bottom: 14px;
+}
+
+h3 {
+    color: #c084fc;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+p {
+    font-size: 0.93rem;
+    line-height: 1.65;
+}
+
+p + p {
+    margin-top: 8px;
+}
+
+ul {
+    padding-left: 18px;
+    margin: 6px 0;
+}
+
+li {
+    font-size: 0.93rem;
+    line-height: 1.65;
+    margin-bottom: 3px;
 }
 
 .card section {
-    margin-bottom: 22px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid rgba(140, 80, 255, 0.1);
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.08);
 }
 
 .card section:last-child {
@@ -217,13 +215,13 @@ li {
 .site-footer {
     position: relative;
     z-index: 1;
-    background-color: rgba(10, 5, 20, 0.85);
-    color: #5c6370;
+    background: rgba(6, 2, 14, 0.9);
+    color: #4b5263;
     text-align: center;
-    padding: 15px;
-    font-size: 0.75rem;
-    border-top: 1px solid rgba(140, 80, 255, 0.1);
+    padding: 14px 20px;
+    font-size: 0.73rem;
     line-height: 1.6;
+    border-top: 1px solid rgba(168, 85, 247, 0.08);
 }
 
 .site-footer strong {
