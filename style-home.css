@@ -1,5 +1,5 @@
 /* =========================================
-   RESET 
+   RESET & BASE
    ========================================= */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -7,9 +7,7 @@
     padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -21,12 +19,11 @@ body {
 }
 
 /* =========================================
-   CANVAS — fixed, só viewport, z atrás de tudo
+   CANVAS
    ========================================= */
 #starfield {
     position: fixed;
-    top: 0;
-    left: 0;
+    top: 0; left: 0;
     width: 100vw;
     height: 100vh;
     z-index: 0;
@@ -34,38 +31,28 @@ body {
 }
 
 /* =========================================
-   CABEÇALHO 
+   HEADER 
    ========================================= */
 header {
     position: relative;
-    z-index: 10;
+    z-index: 12;
     display: flex;
     align-items: center;
-    gap: 24px;
-    padding: 12px 28px;
-    background: rgba(10, 5, 20, 0.75);
+    padding: 18px 30px;
+    background: rgba(12, 7, 24, 0.75);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid rgba(168, 85, 247, 0.15);
 }
 
-.logo {
-    height: 36px;
-    flex-shrink: 0;
-    object-fit: contain;
-}
-
-nav {
-    display: flex;
-    gap: 4px;
-}
+nav { display: flex; gap: 4px; }
 
 nav a {
     color: #d8b4fe;
     text-decoration: none;
-    font-size: 0.88rem;
-    font-weight: 600;
-    padding: 6px 12px;
+    font-size: 0.98rem;
+    font-weight: 650;
+    padding: 8px 12px;
     border-radius: 6px;
     transition: background 0.18s, color 0.18s;
 }
@@ -85,23 +72,27 @@ main {
 }
 
 /* =========================================
-   HERO
+   HERO 
    ========================================= */
 .hero {
+    width: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 60px 20px 48px;
-    gap: 24px;
+    padding: 64px 20px 52px;
+    gap: 22px;
 }
 
 .hero-logo {
-    width: min(200px, 48vw);
+    display: block;
+    width: 300px;
+    max-width: 48vw;
     object-fit: contain;
     filter:
-        drop-shadow(0 0 20px rgba(168, 85, 247, 0.6))
-        drop-shadow(0 0 48px rgba(100, 40, 200, 0.28));
+        drop-shadow(0 0 20px rgba(168, 85, 247, 0.65))
+        drop-shadow(0 0 48px rgba(100, 40, 200, 0.3));
     animation: logoIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both 0.1s;
 }
 
@@ -134,9 +125,9 @@ main {
    ========================================= */
 .page-content {
     max-width: 800px;
+    width: 100%;
     margin: 0 auto;
     padding: 0 20px 50px;
-    width: 100%;
 }
 
 .card {
@@ -157,24 +148,22 @@ main {
 
 h2 {
     color: #fff;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     margin-bottom: 14px;
 }
 
 h3 {
     color: #c084fc;
-    font-size: 0.95rem;
+    font-size: 0.93rem;
     margin-bottom: 8px;
 }
 
 p {
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     line-height: 1.65;
 }
 
-p + p {
-    margin-top: 8px;
-}
+p + p { margin-top: 8px; }
 
 ul {
     padding-left: 18px;
@@ -182,7 +171,7 @@ ul {
 }
 
 li {
-    font-size: 0.93rem;
+    font-size: 0.92rem;
     line-height: 1.65;
     margin-bottom: 3px;
 }
@@ -205,12 +194,10 @@ li {
     font-weight: 600;
 }
 
-.card a:hover {
-    text-decoration: underline;
-}
+.card a:hover { text-decoration: underline; }
 
 /* =========================================
-   RODAPÉ
+   FOOTER
    ========================================= */
 .site-footer {
     position: relative;
@@ -224,6 +211,4 @@ li {
     border-top: 1px solid rgba(168, 85, 247, 0.08);
 }
 
-.site-footer strong {
-    color: #61afef;
-}
+.site-footer strong { color: #61afef; }
