@@ -1,138 +1,229 @@
 /* =========================================
-   CONFIGURAÇÕES GERAIS
+   RESET & BASE
    ========================================= */
-* {
+*, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    scroll-behavior: smooth; 
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-    background-color: #21252b;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* Fundo escuro espacial — o canvas de estrelas fica por cima */
+    background: radial-gradient(ellipse at 50% 30%, #140826 0%, #0a0514 40%, #060210 100%);
     color: #abb2bf;
     display: flex;
     flex-direction: column;
-    min-height: 100vh; 
+    min-height: 100vh;
 }
 
 /* =========================================
-   CABEÇALHO 
+   CANVAS — fundo fixo de toda a página
+   ========================================= */
+#starfield {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;          /* atrás de tudo */
+    pointer-events: none;
+}
+
+/* =========================================
+   CABEÇALHO
    ========================================= */
 header {
-    background-color: #282c34;
-    padding: 15px 30px;
-    border-bottom: 2px solid #181a1f;
+    position: relative;
+    z-index: 10;
+    background-color: rgba(28, 18, 48, 0.72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 18px 30px;
+    border-bottom: 1px solid rgba(149, 92, 255, 0.18);
     display: flex;
-    justify-content: space-between; 
+    justify-content: left;   
     align-items: center;
 }
 
-.logo {
-    height: 40px;
-    object-fit: contain;
-}
-
 nav a {
-    color: #fff;
+    color: #d8b4fe;
     text-decoration: none;
-    margin-left: 25px;
+    margin: 0 14px;
     font-size: 0.9rem;
-    font-weight: bold;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: all 0.2s ease;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+    transition: background 0.2s ease, color 0.2s ease;
 }
 
 nav a:hover {
-    background-color: #3b4048;
-    color: #8061ef; /* Azul de destaque ao passar o mouse */
+    background-color: rgba(140, 80, 255, 0.18);
+    color: #c084fc;
 }
 
 /* =========================================
-   CONTEÚDO PRINCIPAL (MAIN)
+   MAIN
    ========================================= */
 main {
+    position: relative;
+    z-index: 1;
     flex: 1;
-    padding: 50px 20px;
+}
+
+/* =========================================
+   Logo + Slogan
+   ========================================= */
+.hero-universe {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 20px 56px;   
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    text-align: center;
+}
+
+/* Logo */
+.hero-logo {
+    width: min(220px, 50vw);
+    object-fit: contain;
+    filter:
+        drop-shadow(0 0 22px rgba(168, 85, 247, 0.65))
+        drop-shadow(0 0 55px rgba(100, 40, 200, 0.3));
+    animation: logoReveal 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: 0.15s;
+}
+
+@keyframes logoReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.78) translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Slogan */
+.hero-slogan {
+    font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+    color: #d8b4fe;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    animation: fadeUp 0.85s ease forwards;
+    animation-delay: 0.85s;
+}
+
+.hero-slogan span {
+    display: block;
+    color: #a855f7;
+    font-style: italic;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   CARDS — área de conteúdo
+   ========================================= */
+.page-content {
     max-width: 800px;
-    margin: 0 auto; 
+    margin: 0 auto;
+    padding: 0 20px 50px;  /* sem padding-top: hero já tem padding-bottom */
     width: 100%;
 }
 
-h1, h2 {
+h2 {
     color: #fff;
     margin-bottom: 12px;
 }
 
-p {
-    font-size: 16px;
-    line-height: 1.6;
+h3 {
+    color: #c084fc;
+    margin-bottom: 8px;
+    font-size: 1rem;
 }
 
-.hero {
-    text-align: center;
-    margin-bottom: 50px;
+p, li {
+    font-size: 15px;
+    line-height: 1.65;
 }
 
-.hero h1 {
-    color: #a280e0; 
-    font-size: 2.2rem;
+ul {
+    padding-left: 20px;
+    list-style-position: outside;
+    margin-top: 6px;
 }
 
-/* =========================================
-   DIVS / CARDS DE CONTEÚDO
-   ========================================= */
+li {
+    margin-bottom: 4px;
+}
+
 .card {
-    background-color: #1e2227; 
-    border-radius: 10px;
-    padding: 25px;
+    background-color: rgba(20, 10, 38, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 12px;
+    padding: 26px 28px;
     margin-bottom: 20px;
-    border: 1px solid #181a1f;
-    transition: all 0.3s ease; 
+    border: 1px solid rgba(140, 80, 255, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(100, 40, 200, 0.25);
 }
 
 .card section {
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #2a2f36;
+    margin-bottom: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(140, 80, 255, 0.1);
 }
 
 .card section:last-child {
     border-bottom: none;
-}
-
-.card ul {
-    padding-left: 20px;
-    list-style-position: outside;
-}
-
-.card:hover {
-    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.4);
-    transform: translateY(-3px); 
+    margin-bottom: 0;
+    padding-bottom: 0;
 }
 
 .card a {
-    color: #5865F2; /* cor do Discord */
+    color: #5865F2;
     text-decoration: none;
-    font-weight: bold;
+    font-weight: 600;
 }
 
 .card a:hover {
     text-decoration: underline;
 }
+
 /* =========================================
    RODAPÉ
    ========================================= */
 .site-footer {
-    background-color: #181a1f;
+    position: relative;
+    z-index: 1;
+    background-color: rgba(10, 5, 20, 0.85);
     color: #5c6370;
     text-align: center;
     padding: 15px;
     font-size: 0.75rem;
-    border-top: 1px solid #282c34;
-    line-height: 1.5;
+    border-top: 1px solid rgba(140, 80, 255, 0.1);
+    line-height: 1.6;
 }
 
 .site-footer strong {
