@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>MC Verse</title>
+  <title>MC Verse – Editor</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
   <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
@@ -11,22 +11,28 @@
 <body>
 
 <header>
+  <button id="menuToggle" class="btn-hamburger" aria-label="Abrir painel">&#9776;</button>
   <img src="mcverse_icon.png" alt="MC Verse Logo" class="logo">
   <nav class="header-actions">
-    <button onclick="window.location.href='../index.html'">Voltar para a página inicial</button>
-    <button onclick="refazerRender()" class="btn-red">Refazer tudo</button>
+    <button class="btn-home" onclick="window.location.href='../index.html'">&#8592; Voltar para a Página Inicial</button>
+    <button onclick="refazerRender()" class="btn-red">Refazer</button>
     <button id="downloadBtn" class="btn-green">Baixar PNG</button>
   </nav>
 </header>
 
+<div id="overlay" class="overlay"></div>
+
 <div class="container">
-  <aside class="panel">
+  <aside class="panel" id="panel">
+
     <div class="section-header">
         <h3>Skin</h3>
         <button class="btn-reset-small" onclick="resetSkin()">Desfazer</button>
     </div>
-    <input type="file" id="skinInput" accept="image/png">
-    <button id="download2DBtn" style="background-color: #5c6370;">Baixar Textura da Skin (2d)</button>
+    <button id="openUploadBtn" class="btn-upload-main">📂 Adicionar arquivo</button>
+    <!-- input oculto, ativado pelo modal -->
+    <input type="file" id="skinInput" accept="image/png" style="display:none;">
+    <button id="download2DBtn" class="btn-texture-download">📩 Baixar Textura da Skin</button>
 
     <div class="section-header">
         <h3>Pose</h3>
@@ -53,10 +59,10 @@
     </div>
 
     <div class="section-header">
-        <h3>Parte & Rotação</h3>
+        <h3>Parte &amp; Rotação</h3>
         <button class="btn-reset-small" onclick="resetRotation()">Desfazer</button>
     </div>
-    <select id="partSelect" style="margin-bottom: 15px;">
+    <select id="partSelect" style="margin-bottom:15px;">
       <option value="head">Head</option>
       <option value="body">Body</option>
       <option value="leftArm">Left Arm</option>
@@ -64,24 +70,23 @@
       <option value="leftLeg">Left Leg</option>
       <option value="rightLeg">Right Leg</option>
     </select>
-    
     <label>Eixo X (Vertical)</label>
-    <input type="range" id="rotX" min="-3.14" max="3.14" step="0.1" value="0">
+    <input type="range" id="rotX" min="-3.14" max="3.14" step="0.01" value="0">
     <label>Eixo Y (Horizontal)</label>
-    <input type="range" id="rotY" min="-3.14" max="3.14" step="0.1" value="0">
+    <input type="range" id="rotY" min="-3.14" max="3.14" step="0.01" value="0">
     <label>Eixo Z</label>
-    <input type="range" id="rotZ" min="-3.14" max="3.14" step="0.1" value="0">
+    <input type="range" id="rotZ" min="-3.14" max="3.14" step="0.01" value="0">
 
     <div class="section-header">
         <h3>Visibilidade</h3>
         <button class="btn-reset-small" onclick="resetVisibility()">Desfazer</button>
     </div>
     <div class="checkbox-grid">
-        <label><input type="checkbox" id="visHead" checked onchange="updateVisibility()"> Head</label>
-        <label><input type="checkbox" id="visBody" checked onchange="updateVisibility()"> Body</label>
-        <label><input type="checkbox" id="visLeftArm" checked onchange="updateVisibility()"> Left Arm</label>
+        <label><input type="checkbox" id="visHead"     checked onchange="updateVisibility()"> Head</label>
+        <label><input type="checkbox" id="visBody"     checked onchange="updateVisibility()"> Body</label>
+        <label><input type="checkbox" id="visLeftArm"  checked onchange="updateVisibility()"> Left Arm</label>
         <label><input type="checkbox" id="visRightArm" checked onchange="updateVisibility()"> Right Arm</label>
-        <label><input type="checkbox" id="visLeftLeg" checked onchange="updateVisibility()"> Left Leg</label>
+        <label><input type="checkbox" id="visLeftLeg"  checked onchange="updateVisibility()"> Left Leg</label>
         <label><input type="checkbox" id="visRightLeg" checked onchange="updateVisibility()"> Right Leg</label>
     </div>
 
@@ -91,7 +96,6 @@
     </div>
     <label>Intensidade da luz</label>
     <input type="range" id="lightIntensity" min="0" max="3" step="0.1" value="1">
-    
     <label>Ângulo da Luz (0-360°): <span id="valLightAngle">45</span>°</label>
     <input type="range" id="lightAngle" min="0" max="360" step="1" value="45">
 
@@ -111,9 +115,45 @@
     <input type="range" id="filterHue" min="0" max="360" value="0">
 
   </aside>
-  <main>
+
+  <main id="viewerArea">
     <canvas id="viewer"></canvas>
   </main>
+</div>
+
+<!-- ===== MODAL DE UPLOAD ===== -->
+<div id="uploadModal" class="modal-upload">
+  <div class="modal-content">
+    <button class="modal-close-btn" id="closeModal">&times;</button>
+    <h2 class="modal-title">Adicionar arquivo</h2>
+    <p class="modal-subtitle">Arraste arquivos aqui ou clique para procurar</p>
+
+    <div id="dropZone" class="drop-zone">
+      <div class="drop-zone-content">
+        <svg class="upload-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="6" width="34" height="44" rx="4" fill="#2a2f3b" stroke="#61afef" stroke-width="2.5"/>
+          <path d="M44 18 L54 18 L54 58 L10 58 L10 56" stroke="#61afef" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M32 36 L32 20 M32 20 L26 26 M32 20 L38 26" stroke="#61afef" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-label">Solte os arquivos aqui</p>
+        <span class="or-divider">ou</span>
+        <button id="browseBtn" class="btn-browse">+ Procurar arquivos</button>
+        <p class="support-text">Suportados: Skins 64x64 e 128x128 — até 1MB</p>
+      </div>
+    </div>
+
+    <!-- Prévia do arquivo selecionado -->
+    <div id="filePreview" class="file-preview" style="display:none;">
+      <img id="previewImg" src="" alt="Preview">
+      <span id="previewName" class="preview-name"></span>
+      <button class="btn-remove-file" id="removeFile">✕</button>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-modal-cancel" id="cancelUpload">Cancelar</button>
+      <button class="btn-modal-send" id="sendBtn" disabled>Enviar</button>
+    </div>
+  </div>
 </div>
 
 <footer class="site-footer">
@@ -122,5 +162,6 @@
 </footer>
 
 <script src="script.js"></script>
+
 </body>
 </html>
