@@ -254,7 +254,6 @@ button:disabled { opacity: 0.5; cursor: not-allowed; }
     overflow: hidden;
 }
 
-/* Botão × de fechar */
 .modal-close-btn {
     position: absolute;
     top: 12px;
